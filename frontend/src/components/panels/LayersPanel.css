@@ -1,0 +1,108 @@
+.layers-panel {
+  width: 220px;
+  min-width: 220px;
+  background: #fff;
+  border-left: 1px solid #ebebeb;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.layers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.layers-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #222;
+}
+
+.layers-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 4px;
+  transition: color 0.12s, background 0.12s;
+}
+
+.layers-close:hover {
+  color: #333;
+  background: #f0f0f0;
+}
+
+.layers-count {
+  font-size: 11px;
+  color: #aaa;
+  padding: 6px 16px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.layers-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.layers-empty {
+  padding: 24px 16px;
+  font-size: 13px;
+  color: #bbb;
+  text-align: center;
+}
+
+.layer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #f8f8f8;
+  transition: background 0.1s;
+}
+
+.layer-item:hover {
+  background: #f8f9fa;
+}
+
+.layer-item--selected {
+  background: #eff6ff;
+}
+
+.layer-icon {
+  color: #888;
+  flex-shrink: 0;
+}
+
+.layer-item--selected .layer-icon {
+  color: #4a90e2;
+}
+
+.layer-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.layer-label {
+  font-size: 13px;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.layer-type {
+  font-size: 10.5px;
+  color: #aaa;
+  margin-top: 1px;
+}

@@ -1,0 +1,24 @@
+{
+  "name": "milanote-packages",
+  "version": "1.0.0",
+  "description": "Shared database schema and Prisma config",
+  "scripts": {
+    "db:push":     "npx prisma db push",
+    "db:generate": "npx prisma generate",
+    "db:migrate":  "npx prisma migrate dev",
+    "db:studio":   "npx prisma studio",
+    "db:reset":    "npx prisma migrate reset"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.0.0",
+    "@prisma/client": "^7.0.0",
+    "@prisma/config": "^7.0.0",
+    "dotenv": "^16.3.1",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "prisma": "^7.0.0",
+    "@types/pg": "^8.10.9",
+    "typescript": "^5.3.3"
+  }
+}

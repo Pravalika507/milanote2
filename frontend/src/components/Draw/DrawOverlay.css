@@ -1,0 +1,315 @@
+/* ── Full-canvas draw overlay ── */
+.draw-overlay {
+  position: fixed;
+  left: 88px;
+  top: 48px;
+  right: 0;
+  bottom: 0;
+  z-index: 500;
+  pointer-events: all;
+}
+
+.draw-overlay__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: all;
+}
+
+/* ── Top hint banner ── */
+.draw-overlay__hint {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 502;
+  background: rgba(30,30,46,0.82);
+  color: rgba(255,255,255,0.75);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 16px;
+  border-radius: 20px;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.draw-overlay__hint kbd {
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+  font-family: inherit;
+  font-weight: 700;
+  margin: 0 1px;
+}
+
+/* ── Bottom toolbar ── */
+.draw-bar {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 501;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  padding: 6px 14px;
+  box-shadow: 0 8px 32px rgba(15,23,42,0.16), 0 2px 8px rgba(15,23,42,0.08);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ── Tool group (pen / highlight / eraser) ── */
+.draw-bar__tool-group {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+/* Main tool button (with label) */
+.draw-bar__btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 24px;
+  background: transparent;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  white-space: nowrap;
+  position: relative;
+}
+.draw-bar__btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Pen active — indigo */
+.draw-bar__btn--active {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+.draw-bar__btn--active:hover { background: #e0e7ff; color: #4338ca; }
+
+/* Highlighter active — amber */
+.draw-bar__btn--highlight-active {
+  background: #fffbeb;
+  color: #d97706;
+}
+.draw-bar__btn--highlight-active:hover { background: #fef3c7; color: #b45309; }
+
+/* Eraser active — orange */
+.draw-bar__btn--eraser-active {
+  background: #fff7ed;
+  color: #ea580c;
+}
+.draw-bar__btn--eraser-active:hover { background: #ffedd5; color: #c2410c; }
+
+/* ── Icon-only button (undo / redo / clear) ── */
+.draw-bar__icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+.draw-bar__icon-btn:hover { background: #f1f5f9; color: #0f172a; }
+.draw-bar__icon-btn--clear:hover { background: #fef2f2; color: #dc2626; }
+
+/* ── Separator ── */
+.draw-bar__sep {
+  width: 1px;
+  height: 20px;
+  background: #e2e8f0;
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* ── Color swatch ── */
+.draw-bar__color-wrap { position: relative; }
+
+.draw-bar__color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  margin: 0 4px;
+  transition: box-shadow 0.12s;
+  box-shadow: 0 0 0 2px #e2e8f0, 0 2px 6px rgba(15,23,42,0.16);
+  flex-shrink: 0;
+}
+.draw-bar__color-swatch:not(:disabled):hover {
+  box-shadow: 0 0 0 3px #a5b4fc, 0 2px 6px rgba(15,23,42,0.16);
+}
+.draw-bar__color-swatch:disabled { cursor: not-allowed; }
+
+/* ── Color palette popup ── */
+.draw-bar__palette {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 14px 14px 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 600;
+}
+
+.draw-bar__palette-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin: 0 0 2px 2px;
+}
+
+.draw-bar__palette-family {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.draw-bar__palette-family-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  padding-left: 2px;
+}
+
+.draw-bar__palette-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 28px);
+  gap: 5px;
+}
+
+.draw-bar__palette-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  outline: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  transition: box-shadow 0.1s;
+  position: relative;
+}
+.draw-bar__palette-dot:hover {
+  box-shadow: 0 3px 10px rgba(0,0,0,0.18), 0 0 0 2.5px #6366f1;
+  z-index: 1;
+}
+.draw-bar__palette-dot--active {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15), 0 0 0 3px #6366f1;
+}
+
+.draw-bar__palette-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  margin-top: 2px;
+  transition: background 0.12s;
+}
+.draw-bar__palette-custom:hover { background: #f1f5f9; }
+.draw-bar__palette-custom::before {
+  content: '🎨';
+  font-size: 14px;
+}
+
+/* ── Size dots ── */
+.draw-bar__sizes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.draw-bar__size {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.draw-bar__size:hover { background: #f1f5f9; }
+.draw-bar__size--active { background: #e0e7ff; }
+
+.draw-bar__size-dot {
+  display: inline-block;
+  border-radius: 50%;
+  transition: background 0.12s, width 0.12s, height 0.12s;
+}
+
+/* ── Discard / Save ── */
+.draw-bar__action {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.draw-bar__action--discard {
+  background: #f1f5f9;
+  color: #64748b;
+  margin-left: 2px;
+}
+.draw-bar__action--discard:hover { background: #fef2f2; color: #dc2626; }
+.draw-bar__action--save {
+  background: #6366f1;
+  color: #fff;
+  margin-left: 2px;
+}
+.draw-bar__action--save:hover { background: #4f46e5; }
+
+.draw-save-top {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 503;
+  min-width: 86px;
+  padding: 9px 20px;
+  border-radius: 9px;
+  box-shadow: 0 6px 18px rgba(79,70,229,0.28);
+}

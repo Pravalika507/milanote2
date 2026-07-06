@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../backend/node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Board {
+  id        String   @id @default(uuid())
+  name      String   @default("Untitled Board")
+  viewState Json     @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  cards     Card[]
+  saveLogs  SaveLog[]
+
+  @@map("boards")
+}
+
+model SaveLog {
+  id        String   @id @default(uuid())
+  boardId   String
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  boardName String
+  cardCount Int      @default(0)
+  savedAt   DateTime @default(now())
+
+  @@index([boardId])
+  @@index([savedAt])
+  @@map("save_logs")
+}
+
+model Card {
+  id        String   @id @default(uuid())
+  boardId   String
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  type      String
+  x         Float    @default(100)
+  y         Float    @default(100)
+  width     Float    @default(220)
+  height    Float    @default(160)
+  content   Json     @default("{}")
+  zIndex    Int      @default(1)
+  locked    Boolean  @default(false)
+  deletedAt DateTime?
+  deletedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  comments  Comment[]
+
+  @@index([boardId])
+  @@index([deletedAt])
+  @@map("cards")
+}
+
+model User {
+  id        String   @id
+  name      String
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  cardId    String
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  text      String
+  author    String   @default("You")
+  assignee  String   @default("")
+  color     String   @default("#ffffff")
+  createdAt DateTime @default(now())
+
+  @@index([cardId])
+  @@map("comments")
+}
+
+model Upload {
+  id           String   @id @default(uuid())
+  filename     String
+  originalName String   @default("")
+  url          String
+  mimeType     String   @default("")
+  size         Int      @default(0)
+  data         Bytes?
+  createdAt    DateTime @default(now())
+
+  @@map("uploads")
+}

@@ -1,0 +1,19 @@
+{
+  "name": "milanote-clone",
+  "version": "1.0.0",
+  "description": "Milanote-like infinite canvas app",
+  "scripts": {
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "frontend": "cd frontend && npm run dev",
+    "backend": "cd backend && npm run dev",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../packages && npm install",
+    "db:push":     "cd packages && npm run db:push",
+    "db:generate": "cd packages && npm run db:generate",
+    "db:migrate":  "cd packages && npm run db:migrate",
+    "db:studio":   "cd packages && npm run db:studio",
+    "db:reset":    "cd packages && npm run db:reset"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

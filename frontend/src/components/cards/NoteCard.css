@@ -1,0 +1,15 @@
+/* ── Note card layout ── */
+.note-textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 14px;
+  line-height: 1.65;
+  background: transparent;
+  font-family: inherit;
+  min-height: 0;
+  padding: 0;
+  color: var(--card-text, #1e293b);
+}
+.note-textarea::placeholder { color: rgba(0,0,0,0.28); }

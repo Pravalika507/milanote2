@@ -1,0 +1,322 @@
+.media-lib {
+  position: fixed;
+  left: 88px;
+  top: 48px;
+  bottom: 0;
+  width: 280px;
+  background: #ffffff;
+  border-right: 1px solid #e8e8f0;
+  box-shadow: 4px 0 24px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  z-index: 500;
+  animation: media-lib-in 0.18s ease;
+}
+
+@keyframes media-lib-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Header ── */
+.media-lib__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid #f0f0f8;
+  flex-shrink: 0;
+}
+
+.media-lib__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e1e2e;
+  letter-spacing: 0.01em;
+}
+
+.media-lib__close {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: #f5f5fa;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  transition: background 0.1s, color 0.1s;
+}
+.media-lib__close:hover { background: #ebebff; color: #3b3bcc; }
+
+/* ── Upload button ── */
+.media-lib__upload-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 12px 8px;
+  padding: 8px 14px;
+  background: #3b3bcc;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.media-lib__upload-btn:hover { background: #2d2db5; }
+
+/* ── Empty state ── */
+.media-lib__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #b0b0c8;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+  padding: 24px;
+}
+
+/* ── Scrollable area ── */
+.media-lib__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0 16px;
+}
+.media-lib__scroll::-webkit-scrollbar { width: 4px; }
+.media-lib__scroll::-webkit-scrollbar-thumb { background: #e0e0ea; border-radius: 4px; }
+
+/* ── Section label ── */
+.media-lib__section-label {
+  font-size: 9px;
+  font-weight: 800;
+  color: #a0a0b8;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 14px 6px;
+}
+
+.media-lib__section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 10px;
+}
+
+.media-lib__section-title {
+  color: #25253a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.media-lib__section-count {
+  color: #a0a0b8;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.media-lib__see-all {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 4px 5px 8px;
+  border: 0;
+  background: transparent;
+  color: #3b3bcc;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.media-lib__see-all:hover { color: #24249f; }
+.media-lib__chevron--open { transform: rotate(90deg); }
+
+.media-lib__saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 12px;
+}
+
+.media-lib__saved-item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+  padding: 7px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #f8f8fc;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.media-lib__saved-item:hover {
+  background: #f0f0ff;
+  border-color: #dcdcff;
+}
+
+.media-lib__saved-preview {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #ededf5;
+}
+
+.media-lib__saved-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-lib__saved-meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.media-lib__saved-name {
+  overflow: hidden;
+  color: #25253a;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-lib__saved-detail { color: #9a9aad; font-size: 9px; }
+
+.media-lib__saved-delete {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #aaaabc;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.media-lib__saved-item:hover .media-lib__saved-delete { opacity: 1; }
+.media-lib__saved-delete:hover { background: #ffe7e7; color: #d33; }
+
+/* ── Image grid ── */
+.media-lib__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.media-lib__item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #f4f4f8;
+  border: 1.5px solid transparent;
+  transition: border-color 0.12s, transform 0.12s;
+}
+.media-lib__item:hover { border-color: #3b3bcc; transform: scale(1.03); }
+
+.media-lib__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Delete button on image item */
+.media-lib__del {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  background: rgba(0,0,0,0.55);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s;
+}
+.media-lib__item:hover .media-lib__del,
+.media-lib__pdf-row:hover .media-lib__del { display: flex; }
+.media-lib__del:hover { background: rgba(220,30,30,0.8); }
+
+/* ── PDF list ── */
+.media-lib__pdf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+.media-lib__pdf-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #f8f8fc;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.12s;
+  position: relative;
+}
+.media-lib__pdf-row:hover { border-color: #3b3bcc; background: #f0f0ff; }
+
+.media-lib__pdf-row .media-lib__del { position: static; display: none; background: transparent; color: #aaa; }
+.media-lib__pdf-row:hover .media-lib__del { display: flex; color: #e44; }
+
+.media-lib__pdf-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.media-lib__pdf-icon { color: #e2594a; flex-shrink: 0; }
+
+.media-lib__pdf-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.media-lib__pdf-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e1e2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.media-lib__pdf-size {
+  font-size: 10px;
+  color: #a0a0b8;
+}

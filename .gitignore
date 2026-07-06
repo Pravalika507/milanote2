@@ -1,0 +1,12 @@
+# Environment files contain database credentials.
+.env
+**/.env
+**/.env.*
+!**/.env.example
+
+# Generated and local runtime artifacts.
+node_modules/
+**/node_modules/
+frontend/dist/
+backend/uploads/
+*.log

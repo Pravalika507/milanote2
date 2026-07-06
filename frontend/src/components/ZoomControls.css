@@ -1,0 +1,52 @@
+.zoom-controls {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 200;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  padding: 6px 8px;
+}
+
+.zoom-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  transition: background 0.12s, color 0.12s;
+}
+
+.zoom-btn:hover {
+  background: #f3f4f6;
+  color: #222;
+}
+
+.zoom-btn.active {
+  background: #eff6ff;
+  color: #4a90e2;
+}
+
+.zoom-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  min-width: 38px;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.layers-toggle {
+  margin-left: 4px;
+  border-left: 1px solid #eee;
+  border-radius: 0 7px 7px 0;
+}

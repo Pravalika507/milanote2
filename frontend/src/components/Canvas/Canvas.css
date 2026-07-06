@@ -1,0 +1,44 @@
+.canvas-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  /* background is applied inline from store canvasBg state */
+}
+
+.canvas-marquee {
+  position: absolute;
+  z-index: 2000;
+  pointer-events: none;
+  border: 1.5px solid #4f46e5;
+  border-radius: 3px;
+  background: rgba(99, 102, 241, 0.12);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45) inset;
+}
+
+.canvas-surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5000px;
+  height: 5000px;
+  pointer-events: none;
+}
+
+.canvas-surface > * {
+  pointer-events: all;
+}
+
+/* In draw mode — nothing below the overlay canvas should receive events */
+.canvas-wrapper--drawing .canvas-surface > * {
+  pointer-events: none !important;
+}
+
+/* Connection drag mode — crosshair cursor */
+.canvas-wrapper--connecting {
+  cursor: crosshair !important;
+}
+
+/* The SVG line layer itself must pass pointer events through to the canvas */
+.canvas-line-layer {
+  pointer-events: none;
+}

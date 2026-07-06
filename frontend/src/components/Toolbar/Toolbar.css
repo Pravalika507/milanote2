@@ -1,0 +1,72 @@
+.toolbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.13), 0 0 0 1px rgba(0,0,0,0.06);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 300;
+  user-select: none;
+  animation: toolbarIn 0.15s ease;
+}
+
+@keyframes toolbarIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.toolbar-colors {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.toolbar-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #e0e0e0;
+  cursor: pointer;
+  transition: transform 0.12s;
+  outline-offset: 2px;
+}
+
+.toolbar-swatch:hover {
+  transform: scale(1.2);
+}
+
+.toolbar-sep {
+  width: 1px;
+  height: 24px;
+  background: #e8e8e8;
+  margin: 0 2px;
+}
+
+.toolbar-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  transition: background 0.12s, color 0.12s;
+}
+
+.toolbar-btn:hover {
+  background: #f3f4f6;
+  color: #222;
+}
+
+.toolbar-btn--danger:hover {
+  background: #fee2e2;
+  color: #e74c3c;
+}
